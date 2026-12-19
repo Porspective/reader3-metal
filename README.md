@@ -10,15 +10,21 @@ You can run that comparison without any scroll scans. It measures inference spee
 
 ## Try the depth module without a checkpoint
 
-On an Apple Silicon Mac with a working PyTorch MPS installation, run these three commands. If you need PyTorch, follow the [setup steps](#try-it-on-a-mac) through the requirements install first, then run just the last command.
+With Python 3.12 installed, this creates a local environment in the checkout, installs PyTorch and NumPy from pip and runs a synthetic check.
 
 ```sh
 git clone https://github.com/Porspective/reader3-metal.git
 cd reader3-metal
-python3 quickcheck.py
+sh try.sh
 ```
 
-This smaller check compares two ways to run the depth module using the same randomly initialized weights and simulated inputs. It warms up both paths and alternates their order over four timed pairs. A ratio above 1 favors the adapter. It stops if the largest absolute feature difference exceeds 0.0001. Use `python3 quickcheck.py --cpu` for a small CPU correctness check. The scripts send nothing. [Tell me how it went](https://github.com/Porspective/reader3-metal/issues/new?template=mac-test.yml) if you’d like to share your chip, PyTorch version, ratio and maximum difference.
+This smaller check compares two ways to run the depth module using the same randomly initialized weights and simulated inputs. It warms up both paths and alternates their order over four timed pairs. A ratio above 1 favors the adapter. It stops if the largest absolute feature difference exceeds 0.0001. If you already have PyTorch installed, run `python quickcheck.py` directly. It picks MPS, CUDA or CPU in that order. Use `--cpu` for a small CPU check or `--device cuda --size 128` to try an existing NVIDIA installation. I tested CPU and MPS on the same Mac. CUDA is still unverified. The check runs locally. [Tell me how it went](https://github.com/Porspective/reader3-metal/issues/new?template=mac-test.yml) if you’d like to share your chip, PyTorch version, ratio and maximum difference.
+
+## Already using villa?
+
+[Compare both paths on a local Zarr](PIPELINE.md). The optional runner uses villa’s flat inference code and writes forward and reverse TIFFs. The paired benchmark checks the images and counts startup time. It leaves your villa checkout alone. On my M5 the adapter cut inference and file I/O time by 13.2% across six jobs. Total time with a fresh process per field increased by 5.1%. Use `--also` to run several fields after one model load.
+
+[Check sliced weights on your Mac](PIPELINE.md#check-sliced-convolution-weights) with `python check_strides.py`. I reproduced a known PyTorch issue that affected an optional convolution path. The small test uses random inputs and checks against CPU results.
 
 ## Have a registered field?
 

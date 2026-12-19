@@ -22,3 +22,11 @@
 !/.github/ISSUE_TEMPLATE/mac-test.yml
 !/bench_villa.py
 !/quickcheck.py
+
+!/try.sh
+!/run_villa.py
+!/test_runner.py
+!/PIPELINE.md
+!/mac-llvm.sh
+!/compare_pipeline.py
+!/check_strides.py

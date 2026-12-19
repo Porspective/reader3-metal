@@ -45,7 +45,7 @@ On my Apple M5 I tested one previously used field from each of three rolls. Thes
 
 The adapter was faster in all 12 pairs. The ratios were 2.00× with the original first and 2.39× with the adapter first. A separate run of the same module measured 2.35× overall. For the standalone FP16 runner, the maximum absolute difference from the direct FP16 implementation after 8 × 8 averaging was 0.001641 or less across the six maps.
 
-These results cover a single Mac. I tested the isolated upstream model definition on the standalone setup. The current villa models environment requires a newer PyTorch version. I haven’t tested that full installation, the current CLI or other chips. These measurements establish neither a change in ink accuracy nor an end-to-end speed ratio.
+These results cover a single Mac. I tested the isolated upstream model definition on the standalone setup. The current villa models environment requires a newer PyTorch version. For the newer environment, see the [flat inference test](PIPELINE.md). Other chips still need testing. These measurements establish neither a change in ink accuracy nor an end-to-end speed ratio.
 
 ## Use the adapter in Python
 

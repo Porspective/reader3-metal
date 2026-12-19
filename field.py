@@ -20,7 +20,7 @@ def normalize(stack):
         rank = (stack.size - 1) * fraction
         lo = int(rank)
         a, b = np.searchsorted(cumulative, [lo, lo + 1], side="right")
-        return a + (rank - lo) * (b - a)
+        return int(a) + (rank - lo) * (int(b) - int(a))
     values = np.arange(256, dtype=np.float32)
     clipped = values.clip(quantile(.01), quantile(.99)) - quantile(.5)
     order = np.abs(clipped).argsort()
@@ -29,7 +29,9 @@ def normalize(stack):
     scale = np.abs(clipped[order[mid]]).mean() * 1.4826
     if scale <= 1e-6:
         scale = max(1., stack.astype(np.float32).std())
-    image = (clipped / scale)[stack]
+    # NumPy 2 preserves the precision of NumPy scalars in mixed expressions.
+    # Always build an FP32 table, including the standard-deviation fallback.
+    image = (clipped / np.float32(scale)).astype(np.float32, copy=False)[stack]
     if image.min() == image.max():
         raise ValueError("No contrast after clipping. Check the field's valid area.")
     return torch.from_numpy(image)[None, None]

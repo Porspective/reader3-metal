@@ -13,10 +13,19 @@ class FieldTests(unittest.TestCase):
 
     def test_normalization(self):
         x = self.x
+        self.assertEqual(normalize(x).dtype, torch.float32)
         low, center, high = np.percentile(x, [1, 50, 99])
         v = x.astype("f").clip(low, high) - center
         ref = v / (1.4826 * np.median(np.abs(v)))
         np.testing.assert_allclose(normalize(x).numpy()[0, 0], ref, atol=1e-6)
+
+    def test_low_contrast(self):
+        x = np.zeros_like(self.x)
+        x[0] = 10
+        out = normalize(x)
+        self.assertEqual(out.dtype, torch.float32)
+        self.assertTrue(torch.isfinite(out).all())
+        self.assertGreater(out.max(), 0)
 
     def test_invalid(self):
         for x in (self.x[1:], np.zeros_like(self.x), self.x.astype('f')):
