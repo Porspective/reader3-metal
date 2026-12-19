@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Cite this implementation separately from Domenico Russo's Reader 3 model and your data sources."
+title: Reader 3 on Apple Metal
+type: software
+authors:
+  - family-names: Robertson
+    given-names: Porter
+repository-code: "https://github.com/Porspective/reader3-metal"
+license: MIT

@@ -11,3 +11,13 @@
 !/native.py
 !/timings.json
 !/repeat.json
+!/field.py
+!/test_field.py
+!/FIELD.md
+!/villa_stem.py
+!/test_villa.py
+!/CITATION.cff
+!/.github/
+!/.github/ISSUE_TEMPLATE/
+!/.github/ISSUE_TEMPLATE/mac-test.yml
+!/bench_villa.py

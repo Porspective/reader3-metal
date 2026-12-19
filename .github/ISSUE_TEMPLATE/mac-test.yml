@@ -1,0 +1,27 @@
+name: Mac test or bug report
+description: Share what worked or where the run stopped. No research files needed.
+title: "Mac test — "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying it. This issue will be public. Please leave out private paths, model weights, scans, images, locations and unpublished results.
+  - type: input
+    id: hardware
+    attributes:
+      label: What Mac and software did you use?
+      placeholder: Apple chip, memory, macOS, Python and PyTorch versions
+    validations:
+      required: true
+  - type: textarea
+    id: attempt
+    attributes:
+      label: What did you run, and what happened?
+      description: A short description is enough. If the run failed, include the first error after removing personal information.
+    validations:
+      required: true
+  - type: textarea
+    id: comparison
+    attributes:
+      label: Optional timing and numerical checks
+      description: If you ran compare.py, share the ratio and largest pooled difference. If you tried your own field, did the output fit your workflow?

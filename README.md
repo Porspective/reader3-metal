@@ -8,6 +8,12 @@ You can run that comparison without any scroll scans. It measures inference spee
 
 [Benchmark details](BENCHMARK.md) · [First run](timings.json) · [Repeat](repeat.json) · [MIT license](LICENSE)
 
+## Have a registered field?
+
+[Run one field and save a local probability map](FIELD.md) or [compare the depth module from villa](FIELD.md#compare-the-current-villa-depth-module). I measured a 2.18× speed ratio for that module on an M5 across 12 paired runs on three scrolls. The standalone synthetic benchmark above measures a different part of the pipeline.
+
+[Report a Mac test or a problem](https://github.com/Porspective/reader3-metal/issues/new?template=mac-test.yml). I’d appreciate results from other chips, including runs that didn’t work. Please keep research files private.
+
 ## Try it on a Mac
 
 I tested this on an Apple M5 with 16 GB of unified memory, macOS 26.5.1, Python 3.12 and PyTorch 2.7.1. You'll need an Apple Silicon Mac with PyTorch MPS available and a local copy of [reader-v3.pth from the original author](https://huggingface.co/domenicor046/reader-v3/tree/main). The scripts check the checkpoint hash and never fetch weights or scans.
