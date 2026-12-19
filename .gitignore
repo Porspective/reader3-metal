@@ -21,3 +21,4 @@
 !/.github/ISSUE_TEMPLATE/
 !/.github/ISSUE_TEMPLATE/mac-test.yml
 !/bench_villa.py
+!/quickcheck.py

@@ -8,6 +8,18 @@ You can run that comparison without any scroll scans. It measures inference spee
 
 [Benchmark details](BENCHMARK.md) · [First run](timings.json) · [Repeat](repeat.json) · [MIT license](LICENSE)
 
+## Try the depth module without a checkpoint
+
+On an Apple Silicon Mac with a working PyTorch MPS installation, run these three commands. If you need PyTorch, follow the [setup steps](#try-it-on-a-mac) through the requirements install first, then run just the last command.
+
+```sh
+git clone https://github.com/Porspective/reader3-metal.git
+cd reader3-metal
+python3 quickcheck.py
+```
+
+This smaller check compares two ways to run the depth module using the same randomly initialized weights and simulated inputs. It warms up both paths and alternates their order over four timed pairs. A ratio above 1 favors the adapter. It stops if the largest absolute feature difference exceeds 0.0001. Use `python3 quickcheck.py --cpu` for a small CPU correctness check. The scripts send nothing. [Tell me how it went](https://github.com/Porspective/reader3-metal/issues/new?template=mac-test.yml) if you’d like to share your chip, PyTorch version, ratio and maximum difference.
+
 ## Have a registered field?
 
 [Run one field and save a local probability map](FIELD.md) or [compare the depth module from villa](FIELD.md#compare-the-current-villa-depth-module). I measured a 2.18× speed ratio for that module on an M5 across 12 paired runs on three scrolls. The standalone synthetic benchmark above measures a different part of the pipeline.
