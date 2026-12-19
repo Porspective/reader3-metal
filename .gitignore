@@ -1,0 +1,13 @@
+*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/BENCHMARK.md
+!/requirements.txt
+!/smoke.py
+!/compare.py
+!/reader3_mps.py
+!/metal_stem.py
+!/native.py
+!/timings.json
+!/repeat.json
